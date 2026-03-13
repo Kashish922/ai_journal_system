@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Journal</title>
+</head>
+
+<body>
+
+<h2>Write Journal</h2>
+
+<select id="ambience">
+<option>forest</option>
+<option>ocean</option>
+<option>mountain</option>
+</select>
+
+<br><br>
+
+<textarea id="text"></textarea>
+
+<br><br>
+
+<button onclick="submitJournal()">Submit</button>
+
+<script>
+
+async function submitJournal(){
+
+const text=document.getElementById("text").value
+const ambience=document.getElementById("ambience").value
+
+await fetch("/api/journal",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+userId:"123",
+ambience,
+text
+})
+})
+
+alert("Journal Saved")
+
+}
+
+</script>
+
+</body>
+
+</html>
